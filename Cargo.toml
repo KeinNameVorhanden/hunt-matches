@@ -1,0 +1,35 @@
+[package]
+name = "hunt-matches"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.82"
+license = "MIT"
+description = "Match history for Hunt: Showdown 1896, read from the game's own log files"
+repository = "https://github.com/KeinNameVorhanden/hunt-matches"
+
+[dependencies]
+aho-corasick = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+memchr = "2"
+open = "5"
+regex = "1"
+winreg = "0.56"
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Console",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Threading",
+] }
+
+[lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+cast_possible_truncation = "warn"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

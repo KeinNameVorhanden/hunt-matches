@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hunt: Showdown matches</title>
+<style>
+:root { color-scheme: dark; }
+body { margin: 0 auto; padding: 2rem 1.25rem 4rem; max-width: 56rem; background: #15130f; color: #e6dfd0; font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+h1 { margin: 0; font-size: 1.6rem; }
+h2 { margin: 2.5rem 0 .75rem; font-size: 1.1rem; color: #c9a45c; }
+p { margin: .25rem 0 0; color: #9c9483; }
+/* 12 places in rows of 4, or of 2 on a phone: no row ends short */
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin-top: 1.5rem; }
+.cards div { padding: .9rem 1rem; background: #1f1c16; border: 1px solid #332e24; border-radius: .5rem; }
+.cards .wide { grid-column: span 2; }
+.cards b { display: block; font-size: 1.5rem; line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cards span { color: #9c9483; font-size: .875rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .35rem .5rem; text-align: left; border-bottom: 1px solid #262219; }
+th { font-weight: 500; white-space: nowrap; }
+thead th { color: #9c9483; font-size: .875rem; }
+.n, .note { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.note { color: #9c9483; }
+.bar { width: 100%; }
+.bar i { display: block; min-width: 2px; height: .85rem; background: #c9a45c; border-radius: 2px; }
+/* every chart starts its bars at the same place */
+body > table { table-layout: fixed; }
+body > table th { width: 10.5rem; }
+body > table .bar { width: auto; }
+body > table .n { width: 3.5rem; }
+body > table .note { width: 9.5rem; }
+.none th { color: #9c9483; }
+.none i { background: #4a4437; }
+th[title] { cursor: help; text-decoration: underline dotted #6b6558; text-underline-offset: .2em; }
+summary { cursor: pointer; color: #c9a45c; margin: 2.5rem 0 .75rem; font-size: 1.1rem; font-weight: 600; }
+details { overflow-x: auto; }
+details td { white-space: nowrap; }
+/* on a phone the bar gets a line of its own, or the label and the figures leave it no room */
+@media (max-width: 40rem) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  body > table, body > table tbody { display: block; }
+  body > table tr { display: flex; flex-wrap: wrap; align-items: baseline; padding: .35rem 0; border-bottom: 1px solid #262219; }
+  body > table th, body > table td { padding: 0 .5rem; border: 0; }
+  body > table th { flex: 1; }
+  body > table .n, body > table .note { width: auto; }
+  body > table .bar { order: 1; flex-basis: 100%; padding-top: .3rem; }
+}
+</style></head><body>
+<h1>Hunt: Showdown matches</h1>
+<p>@first@ to @last@, read from @logs@ log files. The game keeps only its recent logs, so this is not a lifetime total.</p>
+<p>A match is timed from entering the map to leaving it; days and times are the PC's own. The longest of @sessions@ gaming sessions (runs of the game less than half an hour apart) began on @session_day@ at @session_time@ and held @session_matches@ matches.</p>
+<div class="cards">
+<div><b>@matches@</b><span>matches</span></div>
+<div><b>@in_matches@ h</b><span>in matches</span></div>
+<div><b>@in_menu@ h</b><span>in menu</span></div>
+<div><b>@days@</b><span>days played</span></div>
+<div><b>@sessions@</b><span>sessions</span></div>
+<div><b>@session_length@</b><span>longest session</span></div>
+<div><b>@typical@</b><span>typical match</span></div>
+<div><b>@longest@</b><span>longest match</span></div>
+<div class="wide"><b>@top_map@</b><span>top map</span></div>
+<div><b>@got_out@</b><span>got out</span></div>
+<div><b>@per_day@</b><span>matches per day</span></div>
+</div>
+<h2>Maps</h2>
+<table>@maps@</table>
+<h2>Modes</h2>
+<table>@modes@</table>
+<h2>Team</h2>
+<table>@teams@</table>
+<h2>How the matches ended</h2>
+<table>@endings@</table>
+<h2>Weekdays</h2>
+<table>@weekdays@</table>
+<h2>Months</h2>
+<table>@months@</table>
+<details><summary>Every match (@matches@)</summary>
+<table><thead><tr><th class="n">#</th><th>Day</th><th>Start</th><th>Map</th><th>Mode</th><th>Team</th><th class="n">Length</th><th>End</th></tr></thead>
+@rows@
+</table></details>
+</body></html>
